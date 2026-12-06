@@ -1,6 +1,23 @@
 @Itemize.Api_HostAddress = http://localhost:5165
 
+### OpenAPI document
 GET {{Itemize.Api_HostAddress}}/openapi/v1.json
 Accept: application/json
 
-###
+### Register an account (password needs upper, lower, digit, symbol, 6+ chars)
+POST {{Itemize.Api_HostAddress}}/auth/register
+Content-Type: application/json
+
+{
+  "email": "me@example.com",
+  "password": "Test1234!"
+}
+
+### Log in (returns a bearer token; mobile will use this)
+POST {{Itemize.Api_HostAddress}}/auth/login
+Content-Type: application/json
+
+{
+  "email": "me@example.com",
+  "password": "Test1234!"
+}

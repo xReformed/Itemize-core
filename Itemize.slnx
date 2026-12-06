@@ -1,0 +1,11 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Itemize.Api/Itemize.Api.csproj" />
+    <Project Path="src/Itemize.Core/Itemize.Core.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Itemize.Api.Tests/Itemize.Api.Tests.csproj" />
+    <Project Path="tests/Itemize.Core.Tests/Itemize.Core.Tests.csproj" />
+    <Project Path="tests/Itemize.Extraction.Evals/Itemize.Extraction.Evals.csproj" />
+  </Folder>
+</Solution>

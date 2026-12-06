@@ -1,0 +1,30 @@
+# Local development services. Start: docker compose up -d   Stop: docker compose down
+services:
+  postgres:
+    image: postgres:18
+    environment:
+      POSTGRES_DB: itemize
+      POSTGRES_USER: itemize
+      POSTGRES_PASSWORD: itemize # local development only
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres-data:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U itemize -d itemize"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  # S3-compatible storage for receipt images; stands in for S3 / R2 locally.
+  seaweedfs:
+    image: chrislusf/seaweedfs
+    command: server -dir=/data -s3
+    ports:
+      - "8333:8333" # S3 API
+    volumes:
+      - seaweedfs-data:/data
+
+volumes:
+  postgres-data:
+  seaweedfs-data:

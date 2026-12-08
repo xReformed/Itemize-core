@@ -5,7 +5,7 @@ GET {{Itemize.Api_HostAddress}}/openapi/v1.json
 Accept: application/json
 
 ### Register an account (password needs upper, lower, digit, symbol, 6+ chars)
-POST {{Itemize.Api_HostAddress}}/auth/register
+POST {{Itemize.Api_HostAddress}}/api/auth/register
 Content-Type: application/json
 
 {
@@ -14,10 +14,25 @@ Content-Type: application/json
 }
 
 ### Log in (returns a bearer token; mobile will use this)
-POST {{Itemize.Api_HostAddress}}/auth/login
+POST {{Itemize.Api_HostAddress}}/api/auth/login
 Content-Type: application/json
 
 {
   "email": "me@example.com",
   "password": "Test1234!"
 }
+
+### Log in with a cookie (what the web app does; useSessionCookies=true when "remember me" is off)
+POST {{Itemize.Api_HostAddress}}/api/auth/login?useCookies=true
+Content-Type: application/json
+
+{
+  "email": "me@example.com",
+  "password": "Test1234!"
+}
+
+### Who am I (401 when signed out)
+GET {{Itemize.Api_HostAddress}}/api/auth/manage/info
+
+### Log out (clears the cookie)
+POST {{Itemize.Api_HostAddress}}/api/auth/logout
